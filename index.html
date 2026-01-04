@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Athish | Portfolio</title>
+    <style>
+        :root {
+            --bg-dark: #020202;
+            --card-bg: rgba(10, 12, 10, 0.9);
+            --sidebar-bg: rgba(5, 7, 5, 0.98);
+            --text-main: #ffffff;
+            /* NEW COLOR ACCENTS: Lime Green and Cyber Gold */
+            --accent-glow: #39ff14; 
+            --accent-secondary: #ffea00;
+            --border-glow: rgba(57, 255, 20, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2072') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+
+        /* WATERMARK EFFECT */
+        body::before {
+            content: "ATHISH";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: 20vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            z-index: -1;
+            white-space: nowrap;
+            pointer-events: none;
+            letter-spacing: 20px;
+        }
+         
+        #tech-bg {
+             position: fixed;
+             inset: 0;
+             z-index: -1;
+             overflow: hidden;
+             /* Add these lines below */
+             background-image: linear-gradient(rgba(11, 15, 20, 0.8), rgba(11, 15, 20, 0.8)), 
+                      url('jerry.jpeg');
+             background-size: cover;
+             background-position: center;
+             background-attachment: fixed;
+        }
+        .browser-window {
+            width: 90%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--accent-glow);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.15), inset 0 0 10px rgba(57, 255, 20, 0.05);
+        }
+
+        .top-header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            text-align: center;
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: var(--accent-glow);
+            text-shadow: 0 0 10px var(--accent-glow);
+            border-bottom: 1px solid var(--accent-glow);
+            text-transform: uppercase;
+        }
+
+        .main-container {
+            display: flex;
+            height: 600px;
+        }
+
+        /* Sidebar Task Bar */
+        .task-bar {
+            width: 240px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--accent-glow);
+            padding-top: 20px;
+        }
+
+        .task-option {
+            padding: 16px 25px;
+            cursor: pointer;
+            transition: 0.4s;
+            color: #666;
+            font-size: 15px;
+            border-left: 4px solid transparent;
+            font-weight: 600;
+        }
+
+        .task-option:hover {
+            color: var(--text-main);
+            background: rgba(57, 255, 20, 0.05);
+        }
+
+        .task-option.active {
+            color: var(--accent-glow);
+            text-shadow: 0 0 12px var(--accent-glow);
+            background: rgba(57, 255, 20, 0.08);
+            border-left: 4px solid var(--accent-glow);
+        }
+
+        /* Content Area */
+        .content-area {
+            flex-grow: 1;
+            padding: 50px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .content-section {
+            display: none;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page Header */
+        .home-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px; /* Abstract shape */
+            border: 2px solid var(--accent-secondary);
+            object-fit: cover;
+        }
+
+        .profile-info h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            color: var(--accent-secondary);
+            text-shadow: 0 0 15px rgba(255, 234, 0, 0.5);
+        }
+
+        /* Education Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        th, td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid rgba(57, 255, 20, 0.1);
+        }
+
+        th {
+            color: var(--accent-glow);
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        tr:hover {
+            background: rgba(57, 255, 20, 0.1);
+        }
+
+        /* Personal Details Rows */
+        .data-row {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .label { color: var(--accent-glow); width: 160px; font-weight: bold; font-size: 14px; text-transform: uppercase;}
+        .value { color: var(--text-main); opacity: 0.9; }
+
+        .social-link {
+            color: var(--accent-secondary);
+            text-decoration: none;
+            display: block;
+            margin: 8px 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .social-link:hover { text-decoration: underline; color: var(--accent-glow); }
+
+        .hobby-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 2px solid var(--accent-secondary);
+        }
+
+        .top-picks a {
+            color: var(--accent-glow);
+            display: block;
+            margin: 5px 0;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="browser-window">
+    <div class="top-header">PERSONAL PORTFOLIO</div>
+
+    <div class="main-container">
+        <div class="task-bar">
+            <div class="task-option active" onclick="showContent('home', this)">Home</div>
+            <div class="task-option" onclick="showContent('personal', this)">Personal</div>
+            <div class="task-option" onclick="showContent('education', this)">Education</div>
+            <div class="task-option" onclick="showContent('skills', this)">Skills</div>
+            <div class="task-option" onclick="showContent('hobbies', this)">Hobbies</div>
+        </div>
+
+        <div class="content-area">
+            
+            <div id="home" class="content-section active">
+                <div class="home-profile-header">
+                    <img src="cars1.png" alt="Profile Photo" class="profile-photo">
+                    <div class="profile-info">
+                        <h1>M.Athish</h1>
+                        <div style="margin-top: 15px;">
+                            <a href=" https://www.linkedin.com/in/mspa-athish-5310393a2/" class="social-link">🔗 LinkedIn</a>
+                            <a href=" https://www.instagram.com/mspaathish2007/" class="social-link">📸 Instagram</a>
+                            <a href=" https://www.facebook.com/profile.php?id=100090463816221" class="social-link">👤 Facebook</a>
+                        </div>
+                    </div>
+                </div>
+                <p style="color: #666; font-size: 12px; letter-spacing: 2px;">STATUS: <span style="color: var(--accent-glow);">AUTHORIZED</span></p>
+                <p style="color: #bbb; line-height: 1.6;">Developer by day, gamer by night. Exploring the world of BCA and Web Technologies.</p>
+            </div>
+
+            <div id="personal" class="content-section">
+                <h2 style="color: var(--accent-glow);">Personal Details</h2>
+                <div class="data-row"><span class="label">Name:</span> <span class="value">M.Athish</span></div>
+                <div class="data-row"><span class="label">Mobile No:</span> <span class="value">+91 86789 86909</span></div>
+                <div class="data-row"><span class="label">Email ID:</span> <span class="value">mspaathish7@gmail.com</span></div>
+                <div class="data-row"><span class="label">Location:</span> <span class="value">181k/1, Shenbaga Nagar 2nd Street, Iluppaiyurani, Kovilpatti, TN</span></div>
+            </div>
+
+            <div id="education" class="content-section">
+                <h2 style="color: var(--accent-glow);">Education Qualification</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Qualification</th>
+                            <th>Year</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>01</td><td>SSLC</td><td>2021</td><td>90%</td></tr>
+                        <tr><td>02</td><td>HSC-I</td><td>2022</td><td>81.2%</td></tr>
+                        <tr><td>03</td><td>HSC-II</td><td>2023</td><td>84.5%</td></tr>
+                        <tr><td>04</td><td>BCA</td><td>2025</td><td>8.0 GPA</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="skills" class="content-section">
+                <h2 style="color: var(--accent-glow);">Technical Skills</h2>
+                <div class="data-row"><span class="label">Front:</span> <span class="value">HTML5, CSS3, JavaScript (ES6)</span></div>
+                <div class="data-row"><span class="label">Back:</span> <span class="value">Python, SQL, Database Management</span></div>
+            </div>
+
+	    <div id="hobbies" class="content-section">
+                <h2 style="color: var(--accent)">My Hobbies & Interests</h2>
+                
+                <div class="hobby-card">
+                    <h3>🎮 Playing Video Games</h3>
+                    <p style="color: var(--text-dim)">I Enjoy Grand Action-Adventure and Story Games.</p>
+                    <div class="top-picks">
+                        <strong>My Top Picks:</strong>
+                        <a href="https://www.rockstargames.com/reddeadredemption2" target="_blank">Red Dead Redemption 2</a>
+                        <a href="https://store.2k.com/game/buy-mafia-the-old-country" target="_blank">Mafia The Old Country</a>
+                    </div>
+                </div>
+
+                <div class="hobby-card">
+                    <h3>🎬 Watching Movies</h3>
+                    <p style="color: var(--text-dim)">Big fan of Psychological and Crime Thrillers.</p>
+                    <div class="top-picks">
+                        <strong>My Top Picks:</strong>
+                        <a href="https://en.wikipedia.org/wiki/The_Shawshank_Redemption" target="_blank"> The Shawshank Redemption</a>
+                        <a href="https://en.wikipedia.org/wiki/Inception" target="_blank"> Inception</a>
+                        
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function showContent(sectionId, element) {
+        document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.task-option').forEach(opt => opt.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+        element.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
